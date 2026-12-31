@@ -1,0 +1,68 @@
+@font-face { font-family: Figtree; src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5.2.10/files/figtree-latin-wght-normal.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
+:root { --ice: #eaf7f5; --cream: #f3dcaf; --mint: #8ff3e6; --edge: clamp(22px, 4.2vw, 84px); --foot: clamp(20px, 5.4vh, 64px); }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { background: #01061a; color: var(--ice); font-family: Figtree, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+body { overflow-x: clip; }
+a, button { color: inherit; font: inherit; text-decoration: none; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 5px; border-radius: 6px; }
+[tabindex="-1"]:focus { outline: none; }
+.skip { position: fixed; z-index: 9; left: 16px; top: -80px; padding: .8em 1.2em; border-radius: 99px; background: var(--cream); color: #0b1a24; font-weight: 600; }
+.skip:focus { top: 16px; }
+
+/* lvh: the canvas reaches behind the bars of a phone's browser. svh (below): the words stand in the part that is always seen */
+#stage { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; display: block; opacity: 0; transition: opacity 1.2s; }
+.lit #stage { opacity: 1; }
+
+header { position: fixed; z-index: 3; inset: 0 0 auto; padding: clamp(14px, 3.2vh, 36px) var(--edge) 0; display: flex; align-items: center; gap: clamp(18px, 2.4vw, 42px); font-weight: 550; font-size: clamp(14px, 1vw, 17px); }
+header::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: clamp(110px, 18vh, 190px); background: linear-gradient(rgba(2, 18, 44, .62), rgba(2, 18, 44, .54) 36%, rgba(2, 18, 44, .34) 56%, rgba(2, 18, 44, .14) 75%, rgba(2, 18, 44, .04) 90%, transparent); pointer-events: none; }
+header a, .lang { display: flex; align-items: center; min-height: 44px; min-width: 44px; transition: color .25s; }
+header a:hover, .lang:hover { color: var(--mint); }
+.me { margin-right: auto; font-weight: 600; font-size: clamp(17px, 1.32vw, 24px); letter-spacing: -.02em; }
+nav { display: flex; gap: inherit; }
+.lang { justify-content: flex-end; }
+
+/* each place: a long section to scroll through, and in it a window that stays */
+section { position: relative; height: 150vh; height: 150lvh; pointer-events: none; }
+section:last-child { height: 125vh; height: 125lvh; }
+.at { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.say { position: absolute; bottom: var(--foot); pointer-events: auto; }
+[data-off] .say { pointer-events: none; }
+[data-off] .say * { pointer-events: none; }
+[data-side=left] .say, [data-side=below] .say { left: var(--edge); width: min(41vw, 780px); }
+[data-side=right] .say { right: var(--edge); width: min(36vw, 680px); }
+h1, h2 { font-weight: 600; letter-spacing: -.036em; line-height: 1.04; text-wrap: balance; font-size: clamp(28px, min(3.35vw, 6.2vh), 66px); }
+p { margin-top: clamp(8px, 1.6vh, 18px); max-width: 25em; font-weight: 450; line-height: 1.5; font-size: clamp(16px, min(1.3vw, 2.4vh), 24px); text-wrap: pretty; }
+.tag { margin: 0 0 clamp(6px, 1.2vh, 14px); font-weight: 600; font-size: clamp(16px, 1.2vw, 20px); }
+.role { color: var(--cream); margin-right: .7em; }
+.year { font-weight: 500; color: #dcebef; }
+.cue, .go { display: inline-flex; align-items: center; min-height: 44px; margin-top: clamp(8px, 1.6vh, 18px); font-weight: 500; font-size: clamp(15px, 1.06vw, 18px); }
+.cue::before { content: ''; width: 9px; height: 9px; margin-right: .8em; border-radius: 50%; background: var(--mint); box-shadow: 0 0 14px 4px rgba(95, 245, 226, .55); animation: drop 2.4s infinite ease-in-out; }
+@keyframes drop { 0%, 40%, 100% { transform: none; } 58% { transform: translateY(-3px); } 80% { transform: translateY(3px); } }
+.more { display: inline-flex; align-items: center; min-height: 44px; margin-top: clamp(2px, .6vh, 8px); font-weight: 550; font-size: clamp(15px, 1.06vw, 18px); text-decoration: underline; text-decoration-color: rgba(143, 243, 230, .6); text-underline-offset: .35em; }
+.more:hover { color: var(--mint); }
+.go { padding: 0 1.45em; border-radius: 99px; background: var(--cream); color: #0b1a24; font-weight: 600; transition: background .25s; }
+.go:hover { background: #ffeccb; }
+:lang(zh-CN) h1, :lang(zh-CN) h2 { letter-spacing: 0; line-height: 1.2; font-size: clamp(26px, min(3vw, 5.6vh), 58px); }
+
+@media (max-aspect-ratio: 1/1) { /* a standing phone: words at the foot, the scene over them */
+  :root { --edge: 6.5vw; --foot: max(4.5vh, env(safe-area-inset-bottom)); }
+  header { padding-top: max(1.8vh, env(safe-area-inset-top)); }
+  nav { display: none; }
+  section .say[class] { left: var(--edge); right: var(--edge); width: auto; }
+  h1, h2 { font-size: clamp(25px, min(8vw, 4.6vh), 60px); }
+  p { font-size: clamp(15px, min(4.25vw, 2.4vh), 26px); }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 480px) { nav { display: none; } .say { --foot: 10px; } p { font-size: 15px; } .cue { margin-top: 0; } }
+
+/* the still page: reduced motion, no WebGL2, no script, or a scene that was lost. Same words, one picture for each place */
+picture { display: none; }
+html:not(.live) picture { display: block; }
+html:not(.live) img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+html:not(.live) #stage { display: none; }
+html:not(.live) header { position: absolute; }
+html:not(.live) section { height: 100vh; height: 100svh; min-height: 420px; overflow: hidden; pointer-events: auto; }
+html:not(.live) .at { position: relative; height: 100%; }
+.wait header, .wait .at, .bare header, .bare .say { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
